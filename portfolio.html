@@ -1,220 +1,143 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Portfolio | DevWriter</title>
+    <meta name="description" content="Projetos de Eduardo Mateus: apps Android, web, IA e infraestrutura Docker.">
+    <meta name="author" content="Eduardo Mateus">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Portfolio | DevWriter">
+    <meta property="og:description" content="Projetos de Eduardo Mateus: apps Android, web, IA e infraestrutura Docker.">
+    <meta property="og:image" content="https://devwriter.dev/assets/images/opt/eduardo.webp">
+    <meta property="og:url" content="https://devwriter.dev/portfolio">
+    <link rel="canonical" href="https://devwriter.dev/portfolio">
     <link rel="icon" type="image/x-icon" href="assets/favicons/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicons/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicons/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicons/apple-touch-icon.png">
-    <meta name="description" content="Portfolio de Eduardo Mateus">
-    <title>Portfolio - DevWriter</title>
+    <script>
+        // aplica cor e tema guardados antes da primeira pintura
+        (function (r) {
+            r.classList.add('js');
+            try {
+                var h = localStorage.getItem('hue'), t = localStorage.getItem('theme');
+                if (h) { r.dataset.hue = h; r.style.setProperty('--h', h); }
+                if (t) r.dataset.theme = t;
+            } catch (e) {}
+        })(document.documentElement);
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0&icon_names=arrow_forward,arrow_outward,article,dark_mode,home,light_mode,mail,palette,person,play_arrow,send,work&display=block" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7227762102795950" crossorigin="anonymous"></script>
 </head>
 <body>
-    <div id="particles-js"></div>
-    <div class="logo-container">
-        <div class="logo-image">
-            <img src="assets/images/logo.jpg" alt="DevWriter Logo" id="logo">
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="top">
+    <div class="wrap">
+        <a class="brand" href="./">DevWriter</a>
+        <nav class="nav" aria-label="Principal">
+            <a href="./"><span class="icon" aria-hidden="true">home</span>Início</a>
+            <a href="about"><span class="icon" aria-hidden="true">person</span>Sobre</a>
+            <a href="portfolio" aria-current="page"><span class="icon" aria-hidden="true">work</span>Portfolio</a>
+            <a href="blog"><span class="icon" aria-hidden="true">article</span>Blog</a>
+            <a href="contact"><span class="icon" aria-hidden="true">mail</span>Contato</a>
+        </nav>
+        <div class="tools">
+            <button class="tool" id="hueBtn" type="button" aria-label="Mudar a cor do site" title="Mudar a cor"><span class="icon" aria-hidden="true">palette</span></button>
+            <button class="tool" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro" title="Tema claro/escuro"><span class="when-dark"><span class="icon" aria-hidden="true">light_mode</span></span><span class="when-light"><span class="icon" aria-hidden="true">dark_mode</span></span></button>
         </div>
     </div>
-    <nav class="nav-main">
-        <div class="nav-container">
-            <a href="./" class="nav-brand">
-                <span class="brand-bracket">&lt;</span>
-                <span class="brand-text">DevWriter</span>
-                <span class="brand-bracket">/&gt;</span>
-            </a>
-            <div class="nav-menu" id="navMenu">
-                <a href="./" class="nav-link"><i class="fas fa-home"></i><span>Início</span></a>
-                <a href="about" class="nav-link"><i class="fas fa-user-circle"></i><span>Sobre</span></a>
-                <a href="blog" class="nav-link"><i class="fas fa-blog"></i><span>Blog</span></a>
-                <a href="contact" class="nav-link"><i class="fas fa-envelope"></i><span>Contato</span></a>
-            </div>
-            <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
-        </div>
-    </nav>
-    <header class="hero hero-simple">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <div class="hero-glitch" data-text="PORTFOLIO">PORTFOLIO</div>
-            <p class="hero-subtitle-static">Meus projetos e trabalhos</p>
-        </div>
-    </header>
-    <section class="section projects" id="projects">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">// Projetos</span>
-                <h2 class="section-title">Meus <span class="highlight">Trabalhos</span></h2>
-            </div>
-            <div class="projects-grid">
-                <div class="project-card" data-aos="zoom-in">
-                    <div class="project-image">
-                        <img src="assets/images/campusnaut-preview.png" alt="CampusNaut Preview" class="project-card-thumb">
-                        <div class="project-overlay">
-                            <a href="https://campusnaut-eight.vercel.app/" class="project-link" target="_blank" rel="noopener noreferrer">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-tags">
-                            <span class="tag">Web App</span>
-                            <span class="tag">Vercel</span>
-                        </div>
-                        <h3 class="project-title">CampusNaut</h3>
-                        <p class="project-desc">Plataforma web de experiência acadêmica com design moderno, navegação fluida e foco em conectar estudantes a oportunidades e conteúdos relevantes.</p>
-                        <div class="project-stats">
-                            <span><i class="fas fa-globe"></i> Web</span>
-                            <span><i class="fab fa-vercel"></i> Vercel</span>
-                        </div>
-                    </div>
-                </div>
+</header>
 
-                <div class="project-card" data-aos="zoom-in" data-aos-delay="100">
-                    <div class="project-image">
-                        <img src="assets/images/faturaao-capa.jpg" alt="faturaAo Preview" class="project-card-thumb">
-                        <div class="project-overlay">
-                            <a href="https://faturaao.com" class="project-link" target="_blank" rel="noopener noreferrer">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-tags">
-                            <span class="tag">Android App</span>
-                            <span class="tag">Faturação Eletrónica</span>
-                        </div>
-                        <h3 class="project-title">faturaAo</h3>
-                        <p class="project-desc">Desenvolvimento da aplicação Android para a plataforma faturaAo (faturaao.com), sistema de faturação eletrónica legalizada pela AGT em Angola.</p>
-                        <div class="project-stats">
-                            <span><i class="fas fa-mobile-alt"></i> Android</span>
-                            <span><i class="fas fa-file-invoice-dollar"></i> AGT Angola</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-aos="zoom-in" data-aos-delay="200">
-                    <div class="project-image">
-                        <img src="assets/images/inception-photo.avif" alt="Inception Preview" class="project-card-thumb">
-                        <div class="project-overlay">
-                            <a href="https://github.com/Eduardo11k/icp" class="project-link" target="_blank" rel="noopener noreferrer">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-tags">
-                            <span class="tag">Administração de sistemas</span>
-                            <span class="tag">Docker</span>
-                        </div>
-                        <h3 class="project-title">Inception</h3>
-                        <p class="project-desc">Este projeto consiste em configurar uma pequena infraestrutura composta por diferentes serviços.</p>
-                        <div class="project-stats">
-                            <span><i class="fas fa-eye"></i> Live</span>
-                            <span><i class="fab fa-docker"></i> Containers</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-aos="zoom-in" data-aos-delay="300">
-                    <div class="project-image">
-                        <img src="assets/images/ecobuild-preview.jpg" alt="EcoBuild AI Preview" class="project-card-thumb">
-                        <div class="project-overlay">
-                            <a href="https://github.com/Eduardo11k/EcoBuildAI" class="project-link" target="_blank" rel="noopener noreferrer">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-tags">
-                            <span class="tag">Inteligência Artificial</span>
-                            <span class="tag">Construção Civil</span>
-                        </div>
-                        <h3 class="project-title">EcoBuild AI</h3>
-                        <p class="project-desc">No EcoBuild AI, desenvolvi uma solução voltada para o setor da construção civil que utiliza Inteligência Artificial para analisar plantas de projetos.</p>
-                        <div class="project-stats">
-                            <span><i class="fas fa-brain"></i> IA & Visão</span>
-                            <span><i class="fas fa-leaf"></i> Sustentabilidade</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-aos="zoom-in" data-aos-delay="400">
-                    <div class="project-image">
-                        <img src="assets/images/bot-avatar.jpg" alt="Bobhelper Preview" class="project-card-thumb">
-                        <div class="project-overlay">
-                            <a href="https://github.com/Eduardo11k/Bobhelper" class="project-link" target="_blank" rel="noopener noreferrer">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-tags">
-                            <span class="tag">Discord Bot</span>
-                            <span class="tag">Python</span>
-                        </div>
-                        <h3 class="project-title">Bobhelper</h3>
-                        <p class="project-desc">Bot Discord multifuncional com comandos de moderação, música e utilidades para servidores.</p>
-                        <div class="project-stats">
-                            <span><i class="fas fa-robot"></i> Python Bot</span>
-                            <span><i class="fas fa-code-branch"></i> Open Source</span>
-                        </div>
-                    </div>
-                </div>
+<main id="conteudo">
+<div class="wrap">
+    <header class="page-head"><h1>Portfolio</h1><p>Apps Android, web com IA e infraestrutura em containers.</p></header>
+    <div class="stack">
+        <article class="proj" style="--i:0">
+            <div class="shot" style="--bg:#f8f1e1"><img src="assets/images/opt/campusnaut.webp" width="900" height="900" alt="Ícone do CampusNaut: calendário com bússola"></div>
+            <div class="info">
+                <p class="kind">Web App com IA</p>
+                <h2>CampusNaut</h2>
+                <p>Agente de IA que recomenda eventos do campus conforme os interesses e o tempo livre de cada estudante, e só sugere eventos que existem mesmo.</p>
+                <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Vercel</li></ul>
+                <a class="btn" href="https://campusnaut-eight.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir o site <span class="icon" aria-hidden="true">arrow_outward</span></a>
             </div>
-        </div>
-    </section>
+        </article>
+        <article class="proj" style="--i:1">
+            <div class="shot" style="--bg:#fdfdfd"><img src="assets/images/opt/faturaao.webp" width="900" height="900" alt="Logótipo do faturaAo" loading="lazy"></div>
+            <div class="info">
+                <p class="kind">App Android</p>
+                <h2>faturaAo</h2>
+                <p>Desenvolvimento da aplicação Android para a plataforma faturaAo (faturaao.com), sistema de faturação eletrónica legalizada pela AGT em Angola.</p>
+                <ul class="chips"><li>Android</li><li>Faturação eletrónica</li><li>AGT Angola</li></ul>
+                <a class="btn" href="https://faturaao.com" target="_blank" rel="noopener noreferrer">Abrir o site <span class="icon" aria-hidden="true">arrow_outward</span></a>
+            </div>
+        </article>
+        <article class="proj" style="--i:2">
+            <div class="shot" style="--bg:#c9d3de"><img src="assets/images/opt/inception.webp" width="1130" height="581" alt="Baleia do Docker com containers" loading="lazy"></div>
+            <div class="info">
+                <p class="kind">Administração de sistemas</p>
+                <h2>Inception</h2>
+                <p>Infraestrutura de vários serviços em containers próprios, com rede isolada, volumes persistentes e NGINX com TLS como única entrada.</p>
+                <ul class="chips"><li>Docker Compose</li><li>NGINX</li><li>WordPress</li><li>MariaDB</li></ul>
+                <a class="btn" href="https://github.com/Eduardo11k/icp" target="_blank" rel="noopener noreferrer">Ver no GitHub <span class="icon" aria-hidden="true">arrow_outward</span></a>
+            </div>
+        </article>
+        <article class="proj" style="--i:3">
+            <div class="shot app" style="--bg:linear-gradient(160deg,#0fbf5c,#8fe01c)"><img src="assets/images/opt/ecobuild.webp" width="540" height="1200" alt="Ecrã do EcoBuild AI com pontuação de sustentabilidade de 74%" loading="lazy"></div>
+            <div class="info">
+                <p class="kind">App Android com IA</p>
+                <h2>EcoBuild AI</h2>
+                <p>Solução para a construção civil que usa Inteligência Artificial para analisar plantas de projetos e estimar materiais, custo e sustentabilidade.</p>
+                <ul class="chips"><li>Kotlin</li><li>Jetpack Compose</li><li>Retrofit</li><li>Firebase</li></ul>
+                <a class="btn" href="https://github.com/Eduardo11k/EcoBuild-AI" target="_blank" rel="noopener noreferrer">Ver no GitHub <span class="icon" aria-hidden="true">arrow_outward</span></a>
+            </div>
+        </article>
+        <article class="proj" style="--i:4">
+            <div class="shot" style="--bg:#86fbff"><img src="assets/images/opt/bobhelper.webp" width="900" height="900" alt="Mascote robô do Bobhelper" loading="lazy"></div>
+            <div class="info">
+                <p class="kind">Bot de Discord</p>
+                <h2>Bobhelper</h2>
+                <p>Bot Discord multifuncional com comandos de moderação, música e utilidades para servidores.</p>
+                <ul class="chips"><li>Python</li><li>Discord</li><li>Open Source</li></ul>
+                <a class="btn" href="https://github.com/Eduardo11k/Bobhelper" target="_blank" rel="noopener noreferrer">Ver no GitHub <span class="icon" aria-hidden="true">arrow_outward</span></a>
+            </div>
+        </article>
+    </div>
+</div>
+</main>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <h3>&lt;DevWriter /&gt;</h3>
-                    <p>Transformando código em soluções e desenvolvendo software de alto impacto.</p>
-                </div>
-                <div class="footer-links">
-                    <div class="footer-column">
-                        <h4>Navegação</h4>
-                        <a href="./">Início</a>
-                        <a href="about">Sobre</a>
-                        <a href="portfolio">Portfolio</a>
-                        <a href="blog">Blog</a>
-                        <a href="contact">Contato</a>
-                    </div>
-                    <div class="footer-column">
-                        <h4>Social</h4>
-                        <a href="https://github.com/Eduardo11k" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
-                        <a href="https://medium.com/@edumat" target="_blank" rel="noopener noreferrer"><i class="fab fa-medium"></i> Medium</a>
-                        <a href="https://www.linkedin.com/in/eduardo-mateus-4bb889246" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                    </div>
-                    <div class="footer-column">
-                        <h4>Recursos</h4>
-                        <a href="privacity">Política de Privacidade</a>
-                    </div>
-                </div>
+<footer class="foot">
+    <div class="wrap">
+        <div class="foot-top">
+            <div>
+                <a class="brand" style="padding:0" href="./">DevWriter</a>
+                <p>Transformando código em soluções e desenvolvendo software de alto impacto.</p>
             </div>
-            <div class="footer-bottom">
-                <p class="footer-copy">&copy; 2026 DevWriter. Todos os direitos reservados.</p>
-                <div class="footer-tech">
-                    <span>Desenvolvido com</span>
-                    <i class="fas fa-heart"></i>
-                    <span>e muito café</span>
-                </div>
-            </div>
+            <nav aria-label="Rodapé">
+                <a href="about">Sobre</a>
+                <a href="portfolio">Portfolio</a>
+                <a href="blog">Blog</a>
+                <a href="contact">Contato</a>
+                <a href="privacity">Política de Privacidade</a>
+            </nav>
+            <nav aria-label="Redes sociais">
+                <a href="https://github.com/Eduardo11k" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://medium.com/@edumat" target="_blank" rel="noopener noreferrer">Medium</a>
+                <a href="https://www.linkedin.com/in/eduardo-mateus-4bb889246" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://ko-fi.com/eduardomateus" target="_blank" rel="noopener noreferrer">Apoiar no Ko-fi</a>
+            </nav>
         </div>
-    </footer>
-    <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script>
-    <script type='text/javascript'>kofiwidget2.init('Apoie a criação de mais conteúdo!', '#00d9ff', 'W7W719GL7S');kofiwidget2.draw();</script>
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>AOS.init({duration: 1000, once: true});</script>
-    <script src="app.js"></script>
-    <style>
-        .hero-simple{height:60vh;min-height:400px;}
-        .hero-subtitle-static{font-size:1.2rem;color:var(--gray);font-family:var(--font-mono);}
-    </style>
+        <div class="foot-end">
+            <span>&copy; 2026 DevWriter. Todos os direitos reservados.</span>
+            <span>Desenvolvido com ♥ e muito café</span>
+        </div>
+    </div>
+</footer>
+<script src="app.js"></script>
 </body>
 </html>
