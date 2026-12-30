@@ -1,523 +1,121 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-     <!-- Favicon -->
-     <link rel="icon" type="image/x-icon" href="assets/favicons/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sobre | DevWriter</title>
+    <meta name="description" content="Quem é Eduardo Mateus: desenvolvedor Android, web e Docker em Luanda, Angola.">
+    <meta name="author" content="Eduardo Mateus">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sobre | DevWriter">
+    <meta property="og:description" content="Quem é Eduardo Mateus: desenvolvedor Android, web e Docker em Luanda, Angola.">
+    <meta property="og:image" content="https://devwriter.dev/assets/images/opt/eduardo.webp">
+    <meta property="og:url" content="https://devwriter.dev/about">
+    <link rel="canonical" href="https://devwriter.dev/about">
+    <link rel="icon" type="image/x-icon" href="assets/favicons/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicons/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicons/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicons/apple-touch-icon.png">
-    
-
-    <meta name="description" content="Sobre Eduardo Mateus - Desenvolvedor Mobile Android, Web e Docker">
-    <title>Sobre Mim - DevWriter</title>
-    
+    <script>
+        // aplica cor e tema guardados antes da primeira pintura
+        (function (r) {
+            r.classList.add('js');
+            try {
+                var h = localStorage.getItem('hue'), t = localStorage.getItem('theme');
+                if (h) { r.dataset.hue = h; r.style.setProperty('--h', h); }
+                if (t) r.dataset.theme = t;
+            } catch (e) {}
+        })(document.documentElement);
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0&icon_names=arrow_forward,arrow_outward,article,dark_mode,home,light_mode,mail,palette,person,play_arrow,send,work&display=block" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7227762102795950" crossorigin="anonymous"></script>
 </head>
-
 <body>
-    <!-- Particles Background -->
-    <div id="particles-js"></div>
-    
-    <!-- Logo Section -->
-    <div class="logo-container">
-        <div class="logo-image">
-            <img src="assets/images/logo.jpg" alt="DevWriter Logo" id="logo">
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="top">
+    <div class="wrap">
+        <a class="brand" href="./">DevWriter</a>
+        <nav class="nav" aria-label="Principal">
+            <a href="./"><span class="icon" aria-hidden="true">home</span>Início</a>
+            <a href="about" aria-current="page"><span class="icon" aria-hidden="true">person</span>Sobre</a>
+            <a href="portfolio"><span class="icon" aria-hidden="true">work</span>Portfolio</a>
+            <a href="blog"><span class="icon" aria-hidden="true">article</span>Blog</a>
+            <a href="contact"><span class="icon" aria-hidden="true">mail</span>Contato</a>
+        </nav>
+        <div class="tools">
+            <button class="tool" id="hueBtn" type="button" aria-label="Mudar a cor do site" title="Mudar a cor"><span class="icon" aria-hidden="true">palette</span></button>
+            <button class="tool" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro" title="Tema claro/escuro"><span class="when-dark"><span class="icon" aria-hidden="true">light_mode</span></span><span class="when-light"><span class="icon" aria-hidden="true">dark_mode</span></span></button>
         </div>
     </div>
+</header>
 
-    <!-- Navigation -->
-    <nav class="nav-main">
-        <div class="nav-container">
-            <a href="./" class="nav-brand">
-                <span class="brand-bracket">&lt;</span>
-                <span class="brand-text">DevWriter</span>
-                <span class="brand-bracket">/&gt;</span>
-            </a>
-            <div class="nav-menu" id="navMenu">
-                <a href="./" class="nav-link">
-                    <i class="fas fa-home"></i>
-                    <span>Início</span>
-                </a>
-                <a href="portfolio" class="nav-link">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Portfolio</span>
-                </a>
-                <a href="blog" class="nav-link">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
-                </a>
-                <a href="contact" class="nav-link">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contato</span>
-                </a>
-            </div>
-            <button class="nav-toggle" id="navToggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+<main id="conteudo">
+<div class="wrap">
+    <header class="page-head"><h1>Sobre mim</h1></header>
+    <div class="about">
+        <img class="portrait" src="assets/images/opt/eduardo.webp" width="768" height="1024" alt="Eduardo Mateus de camisa cinzenta, colete e gravata preta">
+        <div class="prose">
+            <p>Olá! Eu sou <strong>Eduardo Mateus</strong>, desenvolvedor de software com foco principal em Android, com atuação também em aplicações web e ambientes Docker.</p>
+            <p>Construo aplicações robustas, intuitivas e de alta performance, aliando arquitetura limpa (Clean Architecture / MVVM) a interfaces modernas e eficientes.</p>
+            <p>Minha jornada na tecnologia é impulsionada pela resolução de desafios complexos, engenharia de software nativa para Android com Kotlin e Jetpack Compose, e conteinerização e automação de serviços através do Docker.</p>
+            <p>Acredito na evolução constante através da prática, da engenharia bem aplicada e do compartilhamento de conhecimento com a comunidade tech.</p>
         </div>
-    </nav>
+    </div>
+    <dl class="nums" style="margin-top:clamp(40px,7vw,88px)">
+        <div class="num rise"><dt>Anos de experiência</dt><dd>3+</dd></div>
+        <div class="num rise"><dt>Projetos concluídos</dt><dd>10+</dd></div>
+        <div class="num rise"><dt>Artigos publicados</dt><dd>10+</dd></div>
+    </dl>
+</div>
+<section class="sec wrap">
+    <div class="sec-head"><h2 class="wide">Tech stack</h2></div>
+    <div class="skills">
+        <div class="skill"><h3>Mobile Android</h3><ul class="chips"><li>Kotlin</li><li>Android SDK</li><li>Jetpack Compose</li><li>Material 3</li><li>Room &amp; SQLite</li><li>Retrofit</li><li>MVVM &amp; Clean</li></ul></div>
+        <div class="skill"><h3>Web &amp; Backend</h3><ul class="chips"><li>HTML5 / CSS3</li><li>JavaScript</li><li>React</li><li>Java</li><li>C / C++</li><li>MySQL</li><li>Firebase</li></ul></div>
+        <div class="skill"><h3>Docker &amp; Ferramentas</h3><ul class="chips"><li>Docker</li><li>Docker Compose</li><li>Redes</li><li>Git &amp; GitHub</li><li>Linux / Shell</li><li>CI/CD &amp; Deploy</li></ul></div>
+    </div>
+</section>
+<section class="wrap">
+    <div class="sec-head"><h2 class="wide">Onde me encontrar</h2></div>
+    <div class="links three">
+        <a class="lk rise" href="https://github.com/Eduardo11k" target="_blank" rel="noopener noreferrer"><span class="go"><span class="icon" aria-hidden="true">arrow_outward</span></span><div><h3>GitHub</h3><p>Veja meus projetos e repositórios</p></div></a>
+        <a class="lk rise" href="https://www.linkedin.com/in/eduardo-mateus-4bb889246" target="_blank" rel="noopener noreferrer"><span class="go"><span class="icon" aria-hidden="true">arrow_outward</span></span><div><h3>LinkedIn</h3><p>Conecte-se profissionalmente</p></div></a>
+        <a class="lk rise" href="https://medium.com/@edumat" target="_blank" rel="noopener noreferrer"><span class="go"><span class="icon" aria-hidden="true">arrow_outward</span></span><div><h3>Medium</h3><p>Leia meus artigos técnicos</p></div></a>
+    </div>
+</section>
+</main>
 
-    <!-- Hero Section -->
-    <header class="hero hero-simple">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <div class="hero-glitch" data-text="SOBRE MIM">SOBRE MIM</div>
-            <p class="hero-subtitle-static">Conheça minha história e jornada</p>
+<footer class="foot">
+    <div class="wrap">
+        <div class="foot-top">
+            <div>
+                <a class="brand" style="padding:0" href="./">DevWriter</a>
+                <p>Transformando código em soluções e desenvolvendo software de alto impacto.</p>
+            </div>
+            <nav aria-label="Rodapé">
+                <a href="about">Sobre</a>
+                <a href="portfolio">Portfolio</a>
+                <a href="blog">Blog</a>
+                <a href="contact">Contato</a>
+                <a href="privacity">Política de Privacidade</a>
+            </nav>
+            <nav aria-label="Redes sociais">
+                <a href="https://github.com/Eduardo11k" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://medium.com/@edumat" target="_blank" rel="noopener noreferrer">Medium</a>
+                <a href="https://www.linkedin.com/in/eduardo-mateus-4bb889246" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://ko-fi.com/eduardomateus" target="_blank" rel="noopener noreferrer">Apoiar no Ko-fi</a>
+            </nav>
         </div>
-    </header>
-
-    <!-- About Section -->
-    <section class="section about-content">
-        <div class="container">
-            <div class="about-grid">
-                <div class="about-image" data-aos="fade-right">
-                    <div class="image-wrapper">
-                        <img src="assets/images/my-new-photo.jpg" alt="Eduardo Mateus">
-                        <div class="image-border"></div>
-                    </div>
-                </div>
-                
-                <div class="about-text" data-aos="fade-left">
-                    <span class="section-tag">// Introdução</span>
-                    <h2 class="section-title">Quem sou <span class="highlight">eu</span></h2>
-                    
-                    <div class="about-description">
-                        <p>Olá! Eu sou <strong>Eduardo Mateus</strong>, desenvolvedor de software com foco principal em desenvolvimento <strong>Mobile Android</strong>, com sólida atuação também em aplicações <strong>Web</strong> e ambientes <strong>Docker</strong>.</p>
-                        
-                        <p>Com experiência sólida em desenvolvimento de software, construo aplicações robustas, intuitivas e de alta performance, aliando arquitetura limpa (Clean Architecture / MVVM) a interfaces modernas e eficientes.</p>
-                        
-                        <p>Minha jornada na tecnologia é impulsionada pela resolução de desafios complexos, engenharia de software nativa para Android com Kotlin e Jetpack Compose, e conteinerização e automação de serviços através do Docker.</p>
-                        
-                        <p>Tenho paixão por <strong>tecnologia</strong>, <strong>inovação</strong> e <strong>desenvolvimento contínuo</strong>. Acredito na evolução constante através da prática, da engenharia bem aplicada e do compartilhamento de conhecimento com a comunidade tech.</p>
-                    </div>
-                    
-                    <div class="about-stats">
-                        <div class="stat-box">
-                            <div class="stat-value">3+</div>
-                            <div class="stat-label">Anos de Experiência</div>
-                        </div>
-                        <div class="stat-box">
-                            <div class="stat-value">10+</div>
-                            <div class="stat-label">Projetos Concluídos</div>
-                        </div>
-                        <div class="stat-box">
-                            <div class="stat-value">10+</div>
-                            <div class="stat-label">Artigos Publicados</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="foot-end">
+            <span>&copy; 2026 DevWriter. Todos os direitos reservados.</span>
+            <span>Desenvolvido com ♥ e muito café</span>
         </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section class="section skills-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">// Habilidades</span>
-                <h2 class="section-title">Tech <span class="highlight">Stack</span></h2>
-            </div>
-            
-            <div class="skills-grid">
-                <div class="skill-category" data-aos="fade-up">
-                    <h3 class="skill-category-title">
-                        <i class="fas fa-mobile-alt"></i>
-                        Mobile Android (Foco Principal)
-                    </h3>
-                    <div class="skill-list">
-                        <div class="skill-item">
-                            <span class="skill-name">Kotlin / Android SDK</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 95%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Jetpack Compose & Material 3</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Room Database & SQLite</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Retrofit & Consumo de APIs</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Arquitetura MVVM & Clean</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 88%"></div></div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="skill-category" data-aos="fade-up" data-aos-delay="100">
-                    <h3 class="skill-category-title">
-                        <i class="fas fa-laptop-code"></i>
-                        Web & Backend
-                    </h3>
-                    <div class="skill-list">
-                        <div class="skill-item">
-                            <span class="skill-name">HTML5 / CSS3 / JavaScript</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 92%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">React & Interfaces Modernas</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Java / C / C++</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">MySQL / SQLite</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 82%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Firebase Suite</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="skill-category" data-aos="fade-up" data-aos-delay="200">
-                    <h3 class="skill-category-title">
-                        <i class="fas fa-server"></i>
-                        Docker & Ferramentas
-                    </h3>
-                    <div class="skill-list">
-                        <div class="skill-item">
-                            <span class="skill-name">Docker & Containers</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Docker Compose & Redes</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 88%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Git & GitHub</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 92%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Ambientes Linux / Shell</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">CI/CD & Deploy</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Social Section -->
-    <section class="section social-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">// Conecte-se</span>
-                <h2 class="section-title">Redes <span class="highlight">Sociais</span></h2>
-            </div>
-            
-            <div class="social-grid">
-                <a href="https://github.com/Eduardo11k" class="social-card" data-aos="zoom-in" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-github"></i>
-                    <h3>GitHub</h3>
-                    <p>Veja meus projetos e repositórios</p>
-                </a>
-                
-                <a href="https://www.linkedin.com/in/eduardo-mateus-4bb889246" class="social-card" data-aos="zoom-in" data-aos-delay="100" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-linkedin"></i>
-                    <h3>LinkedIn</h3>
-                    <p>Conecte-se profissionalmente</p>
-                </a>
-
-                <a href="https://medium.com/@edumat" class="social-card" data-aos="zoom-in" data-aos-delay="200" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-medium"></i>
-                    <h3>Medium</h3>
-                    <p>Leia meus artigos técnicos</p>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <h3>&lt;DevWriter /&gt;</h3>
-                    <p>Transformando código em soluções e desenvolvendo software de alto impacto.</p>
-                </div>
-                
-                <div class="footer-links">
-                    <div class="footer-column">
-                        <h4>Navegação</h4>
-                        <a href="./">Início</a>
-                        <a href="about">Sobre</a>
-                        <a href="portfolio">Portfolio</a>
-                        <a href="blog">Blog</a>
-                        <a href="contact">Contato</a>
-                    </div>
-                    
-                    <div class="footer-column">
-                        <h4>Social</h4>
-                        <a href="https://github.com/Eduardo11k" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
-                        <a href="https://medium.com/@edumat" target="_blank" rel="noopener noreferrer"><i class="fab fa-medium"></i> Medium</a>
-                        <a href="https://www.linkedin.com/in/eduardo-mateus-4bb889246" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                    </div>
-                    
-                    <div class="footer-column">
-                        <h4>Recursos</h4>
-                        <a href="privacity">Política de Privacidade</a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="footer-bottom">
-                <p class="footer-copy">&copy; 2026 DevWriter. Todos os direitos reservados.</p>
-            
-                <div class="footer-tech">
-                    <span>Desenvolvido com</span>
-                    <i class="fas fa-heart"></i>
-                    <span>e muito café</span>
-                </div>
-            </div>
-
-        </div>
-    </footer>
-
-    <!-- Ko-fi Widget -->
-    <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script>
-    <script type='text/javascript'>kofiwidget2.init('Apoie a criação de mais conteúdo!', '#00d9ff', 'W7W719GL7S');kofiwidget2.draw();</script>
-
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        // Initialize AOS
-        AOS.init({
-            duration: 1000,
-            once: true
-        });
-    </script>
-    <script src="app.js"></script>
-    
-    <style>
-        /* Additional styles for About page */
-        .hero-simple {
-            height: 60vh;
-            min-height: 400px;
-        }
-        
-        .hero-subtitle-static {
-            font-size: 1.2rem;
-            color: var(--gray);
-            font-family: var(--font-mono);
-        }
-        
-        .about-content {
-            background: var(--dark);
-        }
-        
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 4rem;
-            align-items: center;
-        }
-        
-        .image-wrapper {
-            position: relative;
-            border-radius: 20px;
-            overflow: hidden;
-        }
-        
-        .image-wrapper img {
-            width: 100%;
-            height: auto;
-            display: block;
-            border-radius: 20px;
-        }
-        
-        .image-border {
-            position: absolute;
-            top: -10px;
-            left: -10px;
-            right: -10px;
-            bottom: -10px;
-            border: 2px solid var(--primary);
-            border-radius: 20px;
-            z-index: -1;
-        }
-        
-        .about-description p {
-            margin-bottom: 1.5rem;
-            line-height: 1.8;
-            color: var(--gray);
-        }
-        
-        .about-description strong {
-            color: var(--primary);
-        }
-        
-        .about-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-        
-        .stat-box {
-            text-align: center;
-            padding: 1.5rem;
-            background: rgba(0, 217, 255, 0.05);
-            border: 1px solid rgba(0, 217, 255, 0.2);
-            border-radius: 12px;
-        }
-        
-        .stat-value {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--primary);
-            font-family: var(--font-mono);
-        }
-        
-        .stat-label {
-            font-size: 0.9rem;
-            color: var(--gray);
-            margin-top: 0.5rem;
-        }
-        
-        /* Skills Section */
-        .skills-section {
-            background: var(--darker);
-        }
-        
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 3rem;
-        }
-        
-        .skill-category {
-            background: rgba(0, 217, 255, 0.03);
-            border: 1px solid rgba(0, 217, 255, 0.1);
-            border-radius: 16px;
-            padding: 2rem;
-        }
-        
-        .skill-category-title {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            font-size: 1.5rem;
-            color: var(--light);
-            margin-bottom: 2rem;
-        }
-        
-        .skill-category-title i {
-            color: var(--primary);
-            font-size: 1.8rem;
-        }
-        
-        .skill-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-        
-        .skill-item {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-        
-        .skill-name {
-            color: var(--gray-light);
-            font-family: var(--font-mono);
-            font-size: 0.9rem;
-        }
-        
-        .skill-bar {
-            height: 8px;
-            background: rgba(0, 217, 255, 0.1);
-            border-radius: 4px;
-            overflow: hidden;
-        }
-        
-        .skill-progress {
-            height: 100%;
-            background: var(--gradient-primary);
-            border-radius: 4px;
-            transition: width 1s ease;
-        }
-        
-        /* Social Section */
-        .social-section {
-            background: var(--dark);
-        }
-        
-        .social-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-        
-        .social-card {
-            background: rgba(0, 217, 255, 0.03);
-            border: 1px solid rgba(0, 217, 255, 0.1);
-            border-radius: 16px;
-            padding: 2.5rem 2rem;
-            text-align: center;
-            text-decoration: none;
-            transition: var(--transition-slow);
-        }
-        
-        .social-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--primary);
-            box-shadow: 0 20px 60px rgba(0, 217, 255, 0.2);
-        }
-        
-        .social-card i {
-            font-size: 3rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-        }
-        
-        .social-card h3 {
-            font-size: 1.5rem;
-            color: var(--light);
-            margin-bottom: 0.5rem;
-        }
-        
-        .social-card p {
-            color: var(--gray);
-            font-size: 0.9rem;
-        }
-        
-        @media (max-width: 768px) {
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-            
-            .about-stats {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    </div>
+</footer>
+<script src="app.js"></script>
 </body>
-
 </html>
