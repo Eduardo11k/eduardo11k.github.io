@@ -268,7 +268,7 @@ p { text-wrap: pretty; }
 
 /* ---------- lista de links (redes, artigos) ---------- */
 .links { display: grid; gap: 12px; }
-.lk { display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; align-items: center; text-decoration: none; padding: clamp(22px, 3vw, 36px) clamp(22px, 3.4vw, 44px); border-radius: var(--r-lg); background: var(--surface-1); transition: border-radius 0.45s var(--spring), background-color 0.25s, color 0.25s; }
+.lk { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; align-items: center; text-decoration: none; padding: clamp(22px, 3vw, 36px) clamp(22px, 3.4vw, 44px); border-radius: var(--r-lg); background: var(--surface-1); transition: border-radius 0.45s var(--spring), background-color 0.25s, color 0.25s; }
 .lk p { color: var(--on-dim); max-width: 60ch; transition: color 0.25s; }
 .lk .meta { font-size: 0.95rem; }
 .lk .go { grid-row: 1 / span 3; grid-column: 2; width: 56px; height: 56px; display: grid; place-items: center; background: var(--surface-2); clip-path: var(--cookie); transition: rotate 0.7s var(--spring), background-color 0.25s, color 0.25s; }
@@ -276,7 +276,7 @@ p { text-wrap: pretty; }
 .lk:hover p { color: inherit; }
 .lk:hover .go { rotate: 45deg; background: var(--primary); color: var(--on-primary); }
 .lk.big { background: var(--tertiary-c); color: var(--on-tertiary-c); padding-block: clamp(32px, 7vw, 96px); }
-.lk.big h2 { font-size: clamp(2rem, 5.6vw, 4.8rem); max-width: 14ch; }
+.lk.big h2 { font-size: clamp(1.5rem, 1rem + 4.4vw, 4.8rem); max-width: 14ch; }
 .lk.big p { color: inherit; font-size: 1.12rem; margin-top: 10px; }
 
 /* ---------- contato ---------- */
