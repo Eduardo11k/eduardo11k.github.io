@@ -1,214 +1,182 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Favicon -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Eduardo Mateus | Desenvolvedor Android</title>
+    <meta name="description" content="Desenvolvedor Android em Luanda, Angola. Kotlin, Jetpack Compose e MVVM, com prática em web e Docker. Disponível para integrar uma equipa.">
+    <meta name="author" content="Eduardo Mateus">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Eduardo Mateus | Desenvolvedor Android">
+    <meta property="og:description" content="Desenvolvedor Android em Luanda, Angola. Kotlin, Jetpack Compose e MVVM, com prática em web e Docker. Disponível para integrar uma equipa.">
+    <meta property="og:image" content="https://devwriter.dev/assets/images/opt/eduardo.webp">
+    <meta property="og:url" content="https://devwriter.dev/">
+    <link rel="canonical" href="https://devwriter.dev/">
     <link rel="icon" type="image/x-icon" href="assets/favicons/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicons/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicons/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicons/apple-touch-icon.png">
-    
-    <meta name="description" content="Eduardo Mateus - Desenvolvedor Mobile Android, Web & Docker">
-    <meta name="keywords" content="Eduardo Mateus, Desenvolvedor Mobile, Android, Kotlin, Docker, Web Development, Jetpack Compose">
-    <meta name="author" content="Eduardo Mateus">
-    <meta property="og:title" content="Eduardo Mateus | DevWriter">
-    <meta property="og:description" content="Portfolio profissional de Eduardo Mateus - Desenvolvimento Mobile Android, Soluções Web e Infraestrutura Docker">
-    <meta property="og:image" content="assets/images/my-new-photo.jpg">
-    <meta property="og:url" content="https://eduardo11k.github.io">
-    <title>Eduardo Mateus | DevWriter</title>
-    
+    <script>
+        // aplica cor e tema guardados antes da primeira pintura
+        (function (r) {
+            r.classList.add('js');
+            try {
+                var h = localStorage.getItem('hue'), t = localStorage.getItem('theme');
+                if (h) { r.dataset.hue = h; r.style.setProperty('--h', h); }
+                if (t) r.dataset.theme = t;
+            } catch (e) {}
+        })(document.documentElement);
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0&icon_names=arrow_forward,arrow_outward,article,check,dark_mode,edit_note,home,light_mode,mail,palette,person,play_arrow,receipt_long,schedule,school,send,work&display=block" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7227762102795950" crossorigin="anonymous"></script>
 </head>
-
 <body>
-    <div id="particles-js"></div>
-    <div class="logo-container">
-        <div class="logo-image">
-            <img src="assets/images/logo.jpg" alt="DevWriter Logo" id="logo">
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="top">
+    <div class="wrap">
+        <a class="brand" href="./">DevWriter</a>
+        <nav class="nav" aria-label="Principal">
+            <a href="./" aria-current="page"><span class="icon" aria-hidden="true">home</span>Início</a>
+            <a href="about"><span class="icon" aria-hidden="true">person</span>Sobre</a>
+            <a href="portfolio"><span class="icon" aria-hidden="true">work</span>Portfolio</a>
+            <a href="blog"><span class="icon" aria-hidden="true">article</span>Blog</a>
+            <a href="contact"><span class="icon" aria-hidden="true">mail</span>Contato</a>
+        </nav>
+        <div class="tools">
+            <button class="tool" id="hueBtn" type="button" aria-label="Mudar a cor do site" title="Mudar a cor"><span class="icon" aria-hidden="true">palette</span></button>
+            <button class="tool" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro" title="Tema claro/escuro"><span class="when-dark"><span class="icon" aria-hidden="true">light_mode</span></span><span class="when-light"><span class="icon" aria-hidden="true">dark_mode</span></span></button>
         </div>
     </div>
+</header>
 
-    <nav class="nav-main">
-        <div class="nav-container">
-            <a href="./" class="nav-brand">
-                <span class="brand-bracket">&lt;</span>
-                <span class="brand-text">DevWriter</span>
-                <span class="brand-bracket">/&gt;</span>
-            </a>
-            <div class="nav-menu" id="navMenu">
-                <a href="about" class="nav-link">
-                    <i class="fas fa-user-circle"></i>
-                    <span>Sobre</span>
-                </a>
-                <a href="portfolio" class="nav-link">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Portfolio</span>
-                </a>
-                <a href="blog" class="nav-link">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
-                </a>
-                <a href="contact" class="nav-link">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contato</span>
-                </a>
-            </div>
-            <button class="nav-toggle" id="navToggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
-
-    <header class="hero">
-        <video class="hero-video" autoplay loop muted playsinline>
-            <source src="assets/videos/hero-bg.mp4" type="video/mp4">
-        </video>
-        <div class="hero-overlay"></div>
-        
-        <div class="hero-content">
-            <div class="hero-glitch" data-text="EDUARDO MATEUS">EDUARDO MATEUS</div>
-            <div class="hero-subtitle">
-                <span class="typing-text"></span>
-                <span class="cursor">|</span>
-            </div>
-            
-            <div class="hero-stack">
-                <span class="stack-item">Mobile Android</span>
-                <span class="stack-divider">•</span>
-                <span class="stack-item">Web Development</span>
-                <span class="stack-divider">•</span>
-                <span class="stack-item">Docker & DevOps</span>
-            </div>
-            
-            <div class="hero-cta">
-                <a href="https://ko-fi.com/eduardomateus" class="btn-primary">
-                    <span>Contratar Serviços</span>
-                    <i class="fas fa-arrow-right"></i>
-                </a>
-                <a href="portfolio" class="btn-secondary">
-                    <span>Ver Portfolio</span>
-                    <i class="fas fa-code"></i>
-                </a>
-            </div>
-            
-            <div class="scroll-indicator">
-                <div class="scroll-icon"></div>
-                <span>Scroll</span>
+<main id="conteudo">
+<section class="hero wrap">
+    <h1 class="name" aria-label="Eduardo Mateus"><span aria-hidden="true"><span class="word"><span class="ch" style="--n:0">E</span><span class="ch" style="--n:1">d</span><span class="ch" style="--n:2">u</span><span class="ch" style="--n:3">a</span><span class="ch" style="--n:4">r</span><span class="ch" style="--n:5">d</span><span class="ch" style="--n:6">o</span></span> <span class="word"><span class="ch" style="--n:7">M</span><span class="ch" style="--n:8">a</span><span class="ch" style="--n:9">t</span><span class="ch" style="--n:10">e</span><span class="ch" style="--n:11">u</span><span class="ch" style="--n:12">s</span></span></span></h1>
+    <div class="hero-grid">
+        <div>
+            <p class="lede">Sou desenvolvedor Android em Luanda. Faço apps em Kotlin e Jetpack Compose, da interface à ligação com a API, e estou disponível para integrar uma equipa.</p>
+            <div class="btns">
+                <a class="btn" href="contact">Falar sobre uma vaga <span class="icon" aria-hidden="true">arrow_forward</span></a>
+                <a class="btn tonal" href="about">Quem sou eu</a>
             </div>
         </div>
-    </header>
-
-    <section class="section services" id="services">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">// Serviços</span>
-                <h2 class="section-title">Expertise <span class="highlight">Técnica</span></h2>
+        <div class="demo">
+            <div class="phone">
+                <div class="screen">
+                    <div class="status"><span data-clock>12:00</span><span>Luanda</span></div>
+                    <img class="ui ava" data-n="1" src="assets/images/opt/eduardo-avatar.webp" width="320" height="320" alt="Retrato de Eduardo Mateus">
+                    <p class="ui pname" data-n="2">Eduardo Mateus</p>
+                    <p class="ui prole" data-n="3">Desenvolvedor Android</p>
+                    <div class="ui pchips" data-n="4"><span>Kotlin</span><span>Compose</span><span>Docker</span></div>
+                    <div class="ui pbtn" data-n="5"><a class="btn" href="contact">Contratar</a></div>
+                    <div class="ui pick" data-n="6"><p>Escolha a cor do site</p><div class="sws"><button class="sw" type="button" data-hue="215" style="--sw:215" aria-label="Azul" aria-pressed="false"></button><button class="sw" type="button" data-hue="155" style="--sw:155" aria-label="Verde" aria-pressed="false"></button><button class="sw" type="button" data-hue="45" style="--sw:45" aria-label="Laranja" aria-pressed="false"></button><button class="sw" type="button" data-hue="300" style="--sw:300" aria-label="Violeta" aria-pressed="false"></button></div></div>
+                    <span class="gest"></span>
+                </div>
             </div>
-            
-            <div class="services-grid">
-                <div class="service-card" data-aos="fade-up">
-                    <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
-                    <h3 class="service-title">Mobile Android (Principal Foco)</h3>
-                    <p class="service-desc">Desenvolvimento de aplicativos nativos Android modernos, fluidos e de alta performance com arquiteturas limpas.</p>
-                    <ul class="service-tech">
-                        <li>Kotlin & Android SDK</li>
-                        <li>Jetpack Compose & Material 3</li>
-                        <li>Arquitetura MVVM / Clean</li>
-                        <li>Room Database & Retrofit</li>
-                    </ul>
-                    <div class="service-number">01</div>
-                </div>
-                
-                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="service-icon"><i class="fas fa-code"></i></div>
-                    <h3 class="service-title">Desenvolvimento Web & APIs</h3>
-                    <p class="service-desc">Criação de interfaces web responsivas, dinâmicas e integração de serviços e APIs eficientes.</p>
-                    <ul class="service-tech">
-                        <li>HTML5 / CSS3 / JavaScript</li>
-                        <li>React & Componentes UI</li>
-                        <li>Consumo de APIs RESTful</li>
-                        <li>Firebase / Banco de Dados</li>
-                    </ul>
-                    <div class="service-number">02</div>
-                </div>
-                
-                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="service-icon"><i class="fas fa-server"></i></div>
-                    <h3 class="service-title">Docker & Infraestrutura</h3>
-                    <p class="service-desc">Configuração e isolamento de ambientes com containers Docker, garantindo portabilidade e padronização.</p>
-                    <ul class="service-tech">
-                        <li>Docker & Docker Compose</li>
-                        <li>Ambientes Linux</li>
-                        <li>Automação & Redes</li>
-                        <li>Git & Versionamento</li>
-                    </ul>
-                    <div class="service-number">03</div>
-                </div>
+            <div class="code">
+                <pre tabindex="0" aria-label="Código Kotlin do ecrã ao lado"><code><span class="ln"><span><span class="k">@Composable</span></span></span><span class="ln"><span><span class="k">fun</span> <span class="f">Perfil</span>(vm: PerfilViewModel) {</span></span><span class="ln"><span>  <span class="f">Column</span> {</span></span><span class="ln" data-n="1"><span>    <span class="f">Avatar</span>(R.drawable.eduardo)</span></span><span class="ln" data-n="2"><span>    <span class="f">Text</span>(<span class="s">"Eduardo Mateus"</span>)</span></span><span class="ln" data-n="3"><span>    <span class="f">Text</span>(<span class="s">"Desenvolvedor Android"</span>)</span></span><span class="ln" data-n="4"><span>    <span class="f">Row</span> { skills.forEach { <span class="f">Chip</span>(it) } }</span></span><span class="ln" data-n="5"><span>    <span class="f">Button</span>(onClick = vm::contratar) {</span></span><span class="ln" data-n="5"><span>      <span class="f">Text</span>(<span class="s">"Contratar"</span>)</span></span><span class="ln" data-n="5"><span>    }</span></span><span class="ln" data-n="6"><span>    <span class="f">SeletorDeCor</span>()</span></span><span class="ln"><span>  }</span></span><span class="ln"><span>}</span></span></code></pre>
+                <div class="code-foot"><span>Perfil.kt</span><button class="replay" type="button"><span class="icon" aria-hidden="true">play_arrow</span>Executar</button></div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Projects section removed as requested -->
+<section class="wrap who">
+    <h2 class="sr">Quem sou eu</h2>
+    <p class="say"><span class="w" style="--i:0">Gosto</span> <span class="w" style="--i:1">de</span> <span class="w" style="--i:2">transformar</span> <span class="w" style="--i:3">ideias</span> <span class="w" style="--i:4">e</span> <span class="w" style="--i:5">problemas</span> <span class="w" style="--i:6">reais</span> <span class="w" style="--i:7">em</span> <span class="w" style="--i:8">aplicações</span> <span class="w" style="--i:9">que</span> <span class="w" style="--i:10">funcionam.</span> <span class="w" style="--i:11">Procuro</span> <span class="w" style="--i:12">entender</span> <span class="w" style="--i:13">não</span> <span class="w" style="--i:14">apenas</span> <span class="w" style="--i:15">como</span> <span class="w" style="--i:16">implementar</span> <span class="w" style="--i:17">uma</span> <span class="w" style="--i:18">funcionalidade,</span> <span class="w" style="--i:19">mas</span> <span class="w" style="--i:20">por</span> <span class="w" style="--i:21">que</span> <span class="w" style="--i:22">ela</span> <span class="w" style="--i:23">deve</span> <span class="w" style="--i:24">ser</span> <span class="w" style="--i:25">construída</span> <span class="w" style="--i:26">daquela</span> <span class="w" style="--i:27">forma.</span></p>
+    <div>
+        <ul class="seg">
+            <li><span class="lead"><span class="icon" aria-hidden="true">schedule</span></span><div><h3>Mais de 3 anos de experiência</h3><p>Com foco em Android e prática em web, Python e Docker.</p></div></li>
+            <li><span class="lead"><span class="icon" aria-hidden="true">receipt_long</span></span><div><h3>Produto certificado pela AGT</h3><p>Desenvolvi a app Android do <a href="portfolio#faturaao">faturaAo</a>, plataforma de faturação da Twala Technology.</p></div></li>
+            <li><span class="lead"><span class="icon" aria-hidden="true">school</span></span><div><h3>Formação na 42</h3><p>Escola de programação por projetos e entre pares. O <a href="portfolio#inception">Inception</a> faz parte do programa.</p></div></li>
+            <li><span class="lead"><span class="icon" aria-hidden="true">edit_note</span></span><div><h3>Artigos na Level Up Coding</h3><p>Escrevo <a href="blog">no Medium</a> sobre Kotlin, C e inteligência artificial.</p></div></li>
+        </ul>
+    </div>
+</section>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <h3>&lt;DevWriter /&gt;</h3>
-                    <p>Transformando código em soluções e desenvolvendo software de alto impacto.</p>
-                </div>
-                <div class="footer-links">
-                    <div class="footer-column">
-                        <h4>Navegação</h4>
-                        <a href="about">Sobre</a>
-                        <a href="portfolio">Portfolio</a>
-                        <a href="blog">Blog</a>
-                        <a href="contact">Contato</a>
-                    </div>
-                    <div class="footer-column">
-                        <h4>Social</h4>
-                        <a href="https://github.com/Eduardo11k" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
-                        <a href="https://medium.com/@edumat" target="_blank" rel="noopener noreferrer"><i class="fab fa-medium"></i> Medium</a>
-                        <a href="https://www.linkedin.com/in/eduardo-mateus-4bb889246" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                    </div>
-                    <div class="footer-column">
-                        <h4>Recursos</h4>
-                        <a href="privacity">Política de Privacidade</a>
-                    </div>
-                </div>
+<section class="sec wrap" id="skills">
+    <div class="sec-head">
+        <h2 class="wide">O que trago para a equipa</h2>
+        <p>Android é o meu foco. Web e Docker deixam-me acompanhar uma funcionalidade até ao servidor.</p>
+    </div>
+    <div class="bento">
+        <article class="tile t-android rise">
+            <div>
+                <h3>Mobile Android</h3>
+                <p>No <a href="portfolio#ecobuild">EcoBuild AI</a> usei MVVM com Compose, e coroutines para seguir cada análise até o resultado chegar da API.</p>
+                <ul class="chips"><li>Kotlin</li><li>Jetpack Compose</li><li>Material 3</li><li>MVVM / Clean</li><li>Coroutines &amp; Flow</li><li>Room</li><li>Retrofit</li><li>Firebase</li></ul>
             </div>
-            <div class="footer-bottom">
-                <p class="footer-copy">&copy; 2026 DevWriter. Todos os direitos reservados.</p>
-                <div class="footer-tech">
-                    <span>Desenvolvido com</span>
-                    <i class="fas fa-heart"></i>
-                    <span>e muito café</span>
-                </div>
+            <svg class="flow" viewBox="0 0 340 364" role="img" aria-label="Arquitetura MVVM: a UI em Compose envia eventos ao ViewModel e recebe estado; o ViewModel usa o Repository, que lê do Room e do Retrofit.">
+                    <path d="M120 52V104"/><path d="M220 104V52"/><path d="M120 156V208"/><path d="M220 208V156"/><path d="M110 260V312"/><path d="M230 312V260"/>
+                    <rect class="hot" x="50" y="0" width="240" height="52" rx="18"/><text x="170.0" y="31">Compose UI</text><rect x="50" y="104" width="240" height="52" rx="18"/><text x="170.0" y="135">ViewModel</text><rect x="50" y="208" width="240" height="52" rx="18"/><text x="170.0" y="239">Repository</text><rect x="10" y="312" width="150" height="52" rx="18"/><text x="85.0" y="343">Room</text><rect x="180" y="312" width="150" height="52" rx="18"/><text x="255.0" y="343">Retrofit</text>
+                    <text class="lbl" x="82" y="83">evento</text><text class="lbl" x="258" y="83">estado</text>
+                    <circle class="dot" r="6" style="--p:path(&quot;M120 52V104&quot;);--d:0s"/><circle class="dot st" r="6" style="--p:path(&quot;M220 104V52&quot;);--d:1.6s"/><circle class="dot" r="6" style="--p:path(&quot;M120 156V208&quot;);--d:0.4s"/><circle class="dot st" r="6" style="--p:path(&quot;M220 208V156&quot;);--d:1.2s"/><circle class="dot" r="6" style="--p:path(&quot;M110 260V312&quot;);--d:0.8s"/><circle class="dot st" r="6" style="--p:path(&quot;M230 312V260&quot;);--d:0.8s"/>
+                </svg>
+        </article>
+        <article class="tile t-web rise">
+            <div>
+                <h3>Web &amp; APIs</h3>
+                <p>No <a href="portfolio#campusnaut">CampusNaut</a> fiz a interface e a API. Cada pedido é validado, e eventos que a IA invente são descartados antes de chegar ao ecrã.</p>
+                <ul class="chips"><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>APIs REST</li></ul>
             </div>
+            <div class="panel live"><div class="row" style="--n:0"><span><b>GET</b> /api/eduardo</span><span class=ok>200 OK</span></div><div class="row" style="--n:1"><span>{</span></div><div class="row" style="--n:2"><span>  "foco": "Android",</span></div><div class="row" style="--n:3"><span>  "stack": ["Kotlin", "Compose"],</span></div><div class="row" style="--n:4"><span>  "cidade": "Luanda",</span></div><div class="row" style="--n:5"><span>  "disponivel": true</span></div><div class="row" style="--n:6"><span>}</span></div></div>
+        </article>
+        <article class="tile t-docker rise">
+            <div>
+                <h3>Docker &amp; Infraestrutura</h3>
+                <p>No <a href="portfolio#inception">Inception</a> escrevi cada Dockerfile de raiz, com rede isolada, palavras-passe em Docker secrets e NGINX com TLS à frente do WordPress.</p>
+                <ul class="chips"><li>Docker</li><li>Docker Compose</li><li>NGINX</li><li>Linux</li><li>Git</li></ul>
+            </div>
+            <div class="panel live"><div class="row" style="--n:0"><span>$ docker compose up -d</span></div><div class="svc"><span>mariadb<span style="color:var(--on-dim)">:3306</span></span><span class="st ok" style="--n:0">Started</span><span class="bar"><i style="--n:0"></i></span></div><div class="svc"><span>wordpress<span style="color:var(--on-dim)">:9000</span></span><span class="st ok" style="--n:1">Started</span><span class="bar"><i style="--n:1"></i></span></div><div class="svc"><span>nginx<span style="color:var(--on-dim)">:443</span></span><span class="st ok" style="--n:2">Started</span><span class="bar"><i style="--n:2"></i></span></div><div class="svc"><span>adminer<span style="color:var(--on-dim)">:8080</span></span><span class="st ok" style="--n:3">Started</span><span class="bar"><i style="--n:3"></i></span></div><div class="svc"><span>kuma<span style="color:var(--on-dim)">:3001</span></span><span class="st ok" style="--n:4">Started</span><span class="bar"><i style="--n:4"></i></span></div></div>
+        </article>
+    </div>
+</section>
+
+<section class="wrap">
+    <div class="cta rise">
+        <span class="blob"></span>
+        <h2>Tem uma vaga de Android?</h2>
+        <p>Estou disponível para integrar uma equipa. Também aceito projetos freelance.</p>
+        <div class="btns">
+            <a class="btn" href="contact">Falar sobre a vaga <span class="icon" aria-hidden="true">arrow_forward</span></a>
+            <a class="btn tonal" href="https://www.linkedin.com/in/eduardo-mateus-4bb889246" target="_blank" rel="noopener noreferrer">Ver LinkedIn</a>
         </div>
-    </footer>
+    </div>
+</section>
+</main>
 
-    <script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
-    <script>
-        kofiWidgetOverlay.draw('eduardomateus', {
-            'type': 'floating-chat',
-            'floating-chat.donateButton.text': 'Apoie',
-            'floating-chat.donateButton.background-color': '#00d9ff',
-            'floating-chat.donateButton.text-color': '#000'
-        });
-    </script>
-
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="app.js"></script>
+<footer class="foot">
+    <div class="wrap">
+        <div class="foot-top">
+            <div>
+                <a class="brand" style="padding:0" href="./">DevWriter</a>
+                <p>Código é a ferramenta. Construir é o objetivo.</p>
+                <p>Desenvolvedor Android em Luanda, Angola.</p>
+            </div>
+            <nav aria-label="Rodapé">
+                <a href="about">Sobre</a>
+                <a href="portfolio">Portfolio</a>
+                <a href="blog">Blog</a>
+                <a href="contact">Contato</a>
+                <a href="privacity">Política de Privacidade</a>
+            </nav>
+            <nav aria-label="Redes sociais">
+                <a href="https://github.com/Eduardo11k" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://medium.com/@edumat" target="_blank" rel="noopener noreferrer">Medium</a>
+                <a href="https://www.linkedin.com/in/eduardo-mateus-4bb889246" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://ko-fi.com/eduardomateus" target="_blank" rel="noopener noreferrer">Apoiar no Ko-fi</a>
+            </nav>
+        </div>
+        <div class="foot-end">
+            <span>&copy; 2026 DevWriter. Todos os direitos reservados.</span>
+            <span>Desenvolvido com ♥ e muito café</span>
+        </div>
+    </div>
+</footer>
+<script src="app.js"></script>
 </body>
 </html>

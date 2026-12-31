@@ -1,324 +1,124 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Favicon -->
-     <link rel="icon" type="image/x-icon" href="assets/favicons/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Contato | Eduardo Mateus</title>
+    <meta name="description" content="Fale com Eduardo Mateus sobre uma vaga de desenvolvimento Android ou de software, um projeto ou uma colaboração.">
+    <meta name="author" content="Eduardo Mateus">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Contato | Eduardo Mateus">
+    <meta property="og:description" content="Fale com Eduardo Mateus sobre uma vaga de desenvolvimento Android ou de software, um projeto ou uma colaboração.">
+    <meta property="og:image" content="https://devwriter.dev/assets/images/opt/eduardo.webp">
+    <meta property="og:url" content="https://devwriter.dev/contact">
+    <link rel="canonical" href="https://devwriter.dev/contact">
+    <link rel="icon" type="image/x-icon" href="assets/favicons/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicons/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicons/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicons/apple-touch-icon.png">
-    
-    <meta name="description" content="Contato com Eduardo Mateus">
-    <title>Contato - DevWriter</title>
+    <script>
+        // aplica cor e tema guardados antes da primeira pintura
+        (function (r) {
+            r.classList.add('js');
+            try {
+                var h = localStorage.getItem('hue'), t = localStorage.getItem('theme');
+                if (h) { r.dataset.hue = h; r.style.setProperty('--h', h); }
+                if (t) r.dataset.theme = t;
+            } catch (e) {}
+        })(document.documentElement);
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap"
-        rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0&icon_names=arrow_forward,arrow_outward,article,check,dark_mode,edit_note,home,light_mode,mail,palette,person,play_arrow,receipt_long,schedule,school,send,work&display=block" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7227762102795950"
-        crossorigin="anonymous"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7227762102795950" crossorigin="anonymous"></script>
 </head>
-
 <body>
-    <div id="particles-js"></div>
-    <div class="logo-container">
-        <div class="logo-image">
-            <img src="assets/images/logo.jpg" alt="DevWriter Logo" id="logo">
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="top">
+    <div class="wrap">
+        <a class="brand" href="./">DevWriter</a>
+        <nav class="nav" aria-label="Principal">
+            <a href="./"><span class="icon" aria-hidden="true">home</span>Início</a>
+            <a href="about"><span class="icon" aria-hidden="true">person</span>Sobre</a>
+            <a href="portfolio"><span class="icon" aria-hidden="true">work</span>Portfolio</a>
+            <a href="blog"><span class="icon" aria-hidden="true">article</span>Blog</a>
+            <a href="contact" aria-current="page"><span class="icon" aria-hidden="true">mail</span>Contato</a>
+        </nav>
+        <div class="tools">
+            <button class="tool" id="hueBtn" type="button" aria-label="Mudar a cor do site" title="Mudar a cor"><span class="icon" aria-hidden="true">palette</span></button>
+            <button class="tool" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro" title="Tema claro/escuro"><span class="when-dark"><span class="icon" aria-hidden="true">light_mode</span></span><span class="when-light"><span class="icon" aria-hidden="true">dark_mode</span></span></button>
         </div>
     </div>
-    <nav class="nav-main">
-        <div class="nav-container">
-            <a href="./" class="nav-brand">
-                <span class="brand-bracket">&lt;</span>
-                <span class="brand-text">DevWriter</span>
-                <span class="brand-bracket">/&gt;</span>
-            </a>
-            <div class="nav-menu" id="navMenu">
-                <a href="./" class="nav-link"><i class="fas fa-home"></i><span>Início</span></a>
-                <a href="about" class="nav-link"><i class="fas fa-user-circle"></i><span>Sobre</span></a>
-                <a href="portfolio" class="nav-link"><i class="fas fa-briefcase"></i><span>Portfolio</span></a>
-                <a href="blog" class="nav-link"><i class="fas fa-blog"></i><span>Blog</span></a>
-            </div>
-            <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
-        </div>
-    </nav>
-    <header class="hero">
-        <video class="hero-video" autoplay loop muted playsinline>
-            <source
-                src="assets/videos/contact-bg.mp4"
-                type="video/mp4">
-        </video>
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <div class="hero-glitch" data-text="CONTATO">CONTATO</div>
-            <p class="hero-subtitle-static">Vamos trabalhar juntos!</p>
-        </div>
-    </header>
-    <section class="section contact-section">
-        <div class="container">
-            <div class="contact-grid">
-                <div class="contact-info" data-aos="fade-right">
-                    <span class="section-tag">// Entre em Contato</span>
-                    <h2 class="section-title">Vamos <span class="highlight">Conversar</span></h2>
-                    <p class="contact-text">Estou disponível para projetos freelance e colaborações. Entre em contato
-                        através do formulário ou das redes sociais abaixo.</p>
-                    <div class="contact-methods">
-                        <div class="contact-method">
-                            <i class="fas fa-envelope"></i>
-                            <div>
-                                <h4>Email</h4>
-                                <p>eduardomateustvs@gmail.com</p>
-                            </div>
-                        </div>
-                        <div class="contact-method">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div>
-                                <h4>Localização</h4>
-                                <p>Luanda, Angola</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="social-links">
-                        <a href="https://www.instagram.com/tavaresmateus1/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
-                        <a href="https://www.linkedin.com/in/eduardo-mateus-4bb889246" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://discord.gg/CwfRJpPt" target="_blank" rel="noopener noreferrer"><i class="fab fa-discord"></i></a>
-                        <a href="https://github.com/Eduardo11k" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-                <div class="contact-form-wrapper" data-aos="fade-left">
-                    <form action="https://formspree.io/f/xaneaadn" method="POST" class="contact-form" id="contato-form">
-                        <input type="text" name="_honey" style="display:none">
-                        <input type="hidden" name="_captcha" value="false">
-                        <input type="hidden" name="_next" value="#">
-                        <div class="form-group">
-                            <label for="nome">Nome</label>
-                            <input type="text" id="nome" name="nome" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="assunto">Assunto</label>
-                            <input type="text" id="assunto" name="assunto" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="mensagem">Mensagem</label>
-                            <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
-                        </div>
-                        <div id="mensagem-sucesso" class="hidden success-message">
-                            <i class="fas fa-check-circle"></i>
-                            Obrigado! Sua mensagem foi enviada com sucesso.
-                        </div>
-                        <button type="submit" class="btn-primary">
-                            <span>Enviar Mensagem</span>
-                            <i class="fas fa-paper-plane"></i>
-                        </button>
-                    </form>
+</header>
+
+<main id="conteudo">
+<div class="wrap">
+    <header class="page-head"><h1>Contato</h1><p>Estou disponível para integrar uma equipa. Também aceito projetos freelance e colaborações.</p></header>
+    <div class="contact">
+        <div class="side">
+            <div class="card">
+                <h2 style="font-size:1.5rem">Email</h2>
+                <a class="mailto" href="mailto:eduardomateustvs@gmail.com">eduardomateustvs@gmail.com</a>
+                <div class="pills">
+                    <a href="https://www.linkedin.com/in/eduardo-mateus-4bb889246" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://github.com/Eduardo11k" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://discord.gg/CwfRJpPt" target="_blank" rel="noopener noreferrer">Discord</a>
+                    <a href="https://www.instagram.com/tavaresmateus1/" target="_blank" rel="noopener noreferrer">Instagram</a>
                 </div>
             </div>
-        </div>
-    </section>
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <h3>&lt;DevWriter /&gt;</h3>
-                    <p>Transformando código em soluções e desenvolvendo software de alto impacto.</p>
-                </div>
-                <div class="footer-links">
-                    <div class="footer-column">
-                        <h4>Navegação</h4>
-                        <a href="./">Início</a>
-                        <a href="about">Sobre</a>
-                        <a href="portfolio">Portfolio</a>
-                        <a href="blog">Blog</a>
-                        <a href="contact">Contato</a>
-                    </div>
-                    <div class="footer-column">
-                        <h4>Social</h4>
-                        <a href="https://github.com/Eduardo11k" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
-                        <a href="https://medium.com/@edumat" target="_blank" rel="noopener noreferrer"><i class="fab fa-medium"></i> Medium</a>
-                        <a href="https://www.linkedin.com/in/eduardo-mateus-4bb889246" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                    </div>
-                    <div class="footer-column">
-                        <h4>Recursos</h4>
-                        <a href="privacity">Política de Privacidade</a>
-                    </div>
-                </div>
+            <div class="card alt">
+                <p class="clock" data-clock>--:--</p>
+                <p style="margin-top:10px">Hora atual em Luanda, Angola</p>
             </div>
-            <div class="footer-bottom">
-                <p class="footer-copy">&copy; 2026 DevWriter. Todos os direitos reservados.</p>
-
-                <div class="footer-tech">
-                    <span>Desenvolvido com</span>
-                    <i class="fas fa-heart"></i>
-                    <span>e muito café</span>
-                </div>
-            </div>
-            <!-- stop here -->
         </div>
-    </footer>
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>AOS.init({ duration: 1000, once: true });</script>
-    <script src="app.js"></script>
-    <style>
-        .hero-subtitle-static {
-            font-size: 1.2rem;
-            color: var(--gray);
-            font-family: var(--font-mono);
-        }
+        <form class="card form" action="https://formspree.io/f/xaneaadn" method="POST" id="contato-form">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="#">
+            <fieldset class="field">
+                <legend>Sobre o que quer falar?</legend>
+                <div class="opts"><label class="opt"><input type="radio" name="assunto" value="Vaga de emprego" checked><span><span class="icon" aria-hidden="true">check</span>Vaga de emprego</span></label><label class="opt"><input type="radio" name="assunto" value="Projeto freelance"><span><span class="icon" aria-hidden="true">check</span>Projeto freelance</span></label><label class="opt"><input type="radio" name="assunto" value="Outro assunto"><span><span class="icon" aria-hidden="true">check</span>Outro assunto</span></label></div>
+            </fieldset>
+            <div class="field"><label for="nome">Nome</label><input type="text" id="nome" name="nome" autocomplete="name" required></div>
+            <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+            <div class="field"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" rows="5" required></textarea></div>
+            <p id="form-msg" class="msg" role="status"></p>
+            <button type="submit" class="btn"><span class="label">Enviar mensagem</span><span class="icon" aria-hidden="true">send</span></button>
+        </form>
+    </div>
+</div>
+</main>
 
-        .contact-section {
-            background: var(--dark);
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: start;
-        }
-
-        .contact-info {
-            padding: 2rem 0;
-        }
-
-        .contact-text {
-            color: var(--gray);
-            line-height: 1.8;
-            margin: 2rem 0;
-        }
-
-        .contact-methods {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-            margin: 3rem 0;
-        }
-
-        .contact-method {
-            display: flex;
-            align-items: start;
-            gap: 1.5rem;
-        }
-
-        .contact-method i {
-            font-size: 2rem;
-            color: var(--primary);
-            margin-top: 0.5rem;
-        }
-
-        .contact-method h4 {
-            color: var(--light);
-            margin-bottom: 0.5rem;
-        }
-
-        .contact-method p {
-            color: var(--gray);
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .social-links a {
-            width: 50px;
-            height: 50px;
-            border: 2px solid var(--primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-size: 1.3rem;
-            transition: var(--transition);
-        }
-
-        .social-links a:hover {
-            background: var(--primary);
-            color: var(--dark);
-            transform: translateY(-5px);
-        }
-
-        .contact-form-wrapper {
-            background: rgba(0, 217, 255, 0.03);
-            border: 1px solid rgba(0, 217, 255, 0.1);
-            border-radius: 16px;
-            padding: 2.5rem;
-        }
-
-        .contact-form {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .form-group label {
-            color: var(--gray-light);
-            font-family: var(--font-mono);
-            font-size: 0.9rem;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            background: rgba(0, 217, 255, 0.05);
-            border: 1px solid rgba(0, 217, 255, 0.2);
-            border-radius: 8px;
-            padding: 1rem;
-            color: var(--light);
-            font-family: var(--font-primary);
-            font-size: 1rem;
-            transition: var(--transition);
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-            background: rgba(0, 217, 255, 0.1);
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 120px;
-        }
-
-        .success-message {
-            background: rgba(0, 255, 100, 0.1);
-            border: 1px solid rgba(0, 255, 100, 0.3);
-            color: #00ff64;
-            padding: 1rem;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            font-family: var(--font-mono);
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        @media (max-width:768px) {
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<footer class="foot">
+    <div class="wrap">
+        <div class="foot-top">
+            <div>
+                <a class="brand" style="padding:0" href="./">DevWriter</a>
+                <p>Código é a ferramenta. Construir é o objetivo.</p>
+                <p>Desenvolvedor Android em Luanda, Angola.</p>
+            </div>
+            <nav aria-label="Rodapé">
+                <a href="about">Sobre</a>
+                <a href="portfolio">Portfolio</a>
+                <a href="blog">Blog</a>
+                <a href="contact">Contato</a>
+                <a href="privacity">Política de Privacidade</a>
+            </nav>
+            <nav aria-label="Redes sociais">
+                <a href="https://github.com/Eduardo11k" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://medium.com/@edumat" target="_blank" rel="noopener noreferrer">Medium</a>
+                <a href="https://www.linkedin.com/in/eduardo-mateus-4bb889246" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://ko-fi.com/eduardomateus" target="_blank" rel="noopener noreferrer">Apoiar no Ko-fi</a>
+            </nav>
+        </div>
+        <div class="foot-end">
+            <span>&copy; 2026 DevWriter. Todos os direitos reservados.</span>
+            <span>Desenvolvido com ♥ e muito café</span>
+        </div>
+    </div>
+</footer>
+<script src="app.js"></script>
 </body>
-
 </html>

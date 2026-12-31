@@ -1,460 +1,148 @@
-// ===================================
-// CLEAN URLS (Hides .html and /index from route)
-// ===================================
-(function() {
-    if (window.location.protocol.startsWith('http')) {
-        const path = window.location.pathname;
+// DevWriter — comportamento partilhado por todas as páginas (sem dependências)
+
+// URLs limpos: esconde .html na barra de endereço; em file:// acrescenta-o aos links
+(function () {
+    if (location.protocol.startsWith('http')) {
+        const path = location.pathname;
         if (path.endsWith('.html') || path.endsWith('/index')) {
-            let cleanPath = path.replace(/\.html$/, '');
-            if (cleanPath.endsWith('/index')) {
-                cleanPath = cleanPath.slice(0, -6) || '/';
-            }
-            window.history.replaceState(null, '', cleanPath + window.location.search + window.location.hash);
+            const clean = path.replace(/\.html$/, '').replace(/\/index$/, '/');
+            history.replaceState(null, '', clean + location.search + location.hash);
         }
-    } else if (window.location.protocol === 'file:') {
-        // Fallback when opening via file:/// directly in browser
-        document.addEventListener('DOMContentLoaded', function() {
-            document.querySelectorAll('a[href]').forEach(link => {
-                const href = link.getAttribute('href');
-                if (href && !href.startsWith('http') && !href.startsWith('#') && !href.startsWith('mailto:') && !href.endsWith('.html')) {
-                    if (href === './' || href === '/') {
-                        link.setAttribute('href', 'index.html');
-                    } else if (!href.endsWith('/')) {
-                        link.setAttribute('href', href + '.html');
-                    }
-                }
-            });
+    } else if (location.protocol === 'file:') {
+        document.querySelectorAll('a[href]').forEach((a) => {
+            const href = a.getAttribute('href');
+            if (/^(https?:|#|mailto:)/.test(href) || href.includes('.html')) return;
+            const [page, hash] = href.split('#');
+            a.setAttribute('href', (page === './' ? 'index.html' : page + '.html') + (hash ? '#' + hash : ''));
         });
     }
 })();
 
-// ===================================
-// NAVIGATION
-// ===================================
-document.addEventListener('DOMContentLoaded', function() {
-    const navToggle = document.getElementById('navToggle');
-    const navMenu = document.getElementById('navMenu');
-    const nav = document.querySelector('.nav-main');
-    
-    // Mobile menu toggle
-    if (navToggle) {
-        navToggle.addEventListener('click', () => {
-            navToggle.classList.toggle('active');
-            navMenu.classList.toggle('active');
-        });
-        
-        // Close menu when clicking on a link
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                navToggle.classList.remove('active');
-                navMenu.classList.remove('active');
-            });
-        });
-    }
-    
-    // Scroll effect for navigation
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 100) {
-            nav.classList.add('scrolled');
-        } else {
-            nav.classList.remove('scrolled');
-        }
+const root = document.documentElement;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* modo privado */ } };
+
+// ---------- cor dinâmica e tema ----------
+const HUES = [215, 155, 45, 300];
+const swatches = document.querySelectorAll('.sw');
+const currentHue = () => Number(root.dataset.hue || HUES[0]);
+function setHue(h) {
+    root.dataset.hue = h;
+    root.style.setProperty('--h', h);
+    save('hue', h);
+    swatches.forEach((s) => s.setAttribute('aria-pressed', String(Number(s.dataset.hue) === h)));
+}
+swatches.forEach((s) => {
+    s.setAttribute('aria-pressed', String(Number(s.dataset.hue) === currentHue()));
+    s.addEventListener('click', () => setHue(Number(s.dataset.hue)));
+});
+document.getElementById('hueBtn').addEventListener('click', () => {
+    setHue(HUES[(HUES.indexOf(currentHue()) + 1) % HUES.length]);
+});
+document.getElementById('themeBtn').addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    const apply = () => { root.dataset.theme = next; save('theme', next); };
+    if (document.startViewTransition && !calm) document.startViewTransition(apply); else apply();
+});
+
+// ---------- ripple ----------
+if (!calm) document.addEventListener('pointerdown', (e) => {
+    const btn = e.target.closest('.btn');
+    if (!btn) return;
+    const box = btn.getBoundingClientRect();
+    const r = document.createElement('span');
+    r.className = 'ripple';
+    r.style.left = e.clientX - box.left + 'px';
+    r.style.top = e.clientY - box.top + 'px';
+    r.addEventListener('animationend', () => r.remove());
+    btn.append(r);
+});
+
+// ---------- hero: Compose ao vivo ----------
+const demo = document.querySelector('.demo');
+if (demo && !calm) {
+    let at = 500;
+    const shown = {};
+    demo.querySelectorAll('.ln').forEach((ln) => {
+        const text = ln.firstElementChild;
+        const chars = Math.max(text.textContent.length, 1);
+        text.style.setProperty('--c', chars);
+        text.style.setProperty('--at', at);
+        at += chars * 17 + 60;
+        if (ln.dataset.n) shown[ln.dataset.n] = at;
     });
-    
-    // ===================================
-    // TYPING EFFECT
-    // ===================================
-    const typingElement = document.querySelector('.typing-text');
-    if (typingElement) {
-        const texts = [
-            'Mobile Android Developer',
-            'Docker & DevOps',
-            'Web Developer',
-            'Software Engineer'
-        ];
-        let textIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        let typingSpeed = 100;
-        
-        function type() {
-            const currentText = texts[textIndex];
-            
-            if (isDeleting) {
-                typingElement.textContent = currentText.substring(0, charIndex - 1);
-                charIndex--;
-                typingSpeed = 50;
-            } else {
-                typingElement.textContent = currentText.substring(0, charIndex + 1);
-                charIndex++;
-                typingSpeed = 100;
-            }
-            
-            if (!isDeleting && charIndex === currentText.length) {
-                isDeleting = true;
-                typingSpeed = 2000; // Wait before deleting
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                textIndex = (textIndex + 1) % texts.length;
-                typingSpeed = 500; // Wait before typing next text
-            }
-            
-            setTimeout(type, typingSpeed);
-        }
-        
-        type();
-    }
-    
-    // ===================================
-    // PARTICLES.JS CONFIGURATION
-    // ===================================
-    if (typeof particlesJS !== 'undefined') {
-        particlesJS('particles-js', {
-            particles: {
-                number: {
-                    value: 80,
-                    density: {
-                        enable: true,
-                        value_area: 800
-                    }
-                },
-                color: {
-                    value: '#00d9ff'
-                },
-                shape: {
-                    type: 'circle'
-                },
-                opacity: {
-                    value: 0.3,
-                    random: true,
-                    anim: {
-                        enable: true,
-                        speed: 1,
-                        opacity_min: 0.1,
-                        sync: false
-                    }
-                },
-                size: {
-                    value: 3,
-                    random: true,
-                    anim: {
-                        enable: true,
-                        speed: 2,
-                        size_min: 0.1,
-                        sync: false
-                    }
-                },
-                line_linked: {
-                    enable: true,
-                    distance: 150,
-                    color: '#00d9ff',
-                    opacity: 0.2,
-                    width: 1
-                },
-                move: {
-                    enable: true,
-                    speed: 1,
-                    direction: 'none',
-                    random: false,
-                    straight: false,
-                    out_mode: 'out',
-                    bounce: false
-                }
-            },
-            interactivity: {
-                detect_on: 'canvas',
-                events: {
-                    onhover: {
-                        enable: true,
-                        mode: 'grab'
-                    },
-                    onclick: {
-                        enable: true,
-                        mode: 'push'
-                    },
-                    resize: true
-                },
-                modes: {
-                    grab: {
-                        distance: 140,
-                        line_linked: {
-                            opacity: 0.5
-                        }
-                    },
-                    push: {
-                        particles_nb: 4
-                    }
-                }
-            },
-            retina_detect: true
-        });
-    }
-    
-    // ===================================
-    // AOS (ANIMATE ON SCROLL) INITIALIZATION
-    // ===================================
-    if (typeof AOS !== 'undefined') {
-        AOS.init({
-            duration: 1000,
-            once: true,
-            offset: 100
-        });
-    }
-    
-    // ===================================
-    // STATS COUNTER ANIMATION
-    // ===================================
-    function animateCounter(element) {
-        const target = parseInt(element.getAttribute('data-target'));
-        const duration = 2000;
-        const increment = target / (duration / 16); // 60fps
-        let current = 0;
-        
-        const updateCounter = () => {
-            current += increment;
-            if (current < target) {
-                element.textContent = Math.floor(current);
-                requestAnimationFrame(updateCounter);
-            } else {
-                element.textContent = target;
-            }
-        };
-        
-        updateCounter();
-    }
-    
-    // Intersection Observer for stats
-    const statsObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const counters = entry.target.querySelectorAll('.stat-number');
-                counters.forEach(counter => {
-                    if (!counter.classList.contains('animated')) {
-                        counter.classList.add('animated');
-                        animateCounter(counter);
-                    }
-                });
-            }
-        });
-    }, { threshold: 0.5 });
-    
-    const statsSection = document.querySelector('.stats');
-    if (statsSection) {
-        statsObserver.observe(statsSection);
-    }
-    
-    // ===================================
-    // SMOOTH SCROLL FOR ANCHOR LINKS
-    // ===================================
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            const href = this.getAttribute('href');
-            if (href !== '#' && href !== '') {
-                e.preventDefault();
-                const target = document.querySelector(href);
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            }
-        });
-    });
-    
-    // ===================================
-    // LOGO ANIMATION
-    // ===================================
-    const logo = document.getElementById('logo');
-    if (logo) {
-        logo.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-    }
-    
-    // ===================================
-    // FORM VALIDATION (for contact page)
-    // ===================================
-    const contactForm = document.getElementById('contato-form');
-    if (contactForm) {
-        contactForm.addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            const formData = new FormData(this);
-            const submitBtn = this.querySelector('button[type="submit"]');
-            const originalText = submitBtn.innerHTML;
-            
-            // Show loading state
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
-            submitBtn.disabled = true;
-            
-            try {
-                const response = await fetch(this.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                });
-                
-                if (response.ok) {
-                    // Show success message
-                    const successMsg = document.getElementById('mensagem-sucesso');
-                    if (successMsg) {
-                        successMsg.classList.remove('hidden');
-                        setTimeout(() => {
-                            successMsg.classList.add('hidden');
-                        }, 5000);
-                    }
-                    
-                    // Reset form
-                    this.reset();
-                    
-                    // Show success animation
-                    submitBtn.innerHTML = '<i class="fas fa-check"></i> Enviado!';
-                    setTimeout(() => {
-                        submitBtn.innerHTML = originalText;
-                        submitBtn.disabled = false;
-                    }, 3000);
-                } else {
-                    throw new Error('Erro ao enviar');
-                }
-            } catch (error) {
-                // Show error
-                submitBtn.innerHTML = '<i class="fas fa-times"></i> Erro ao enviar';
-                setTimeout(() => {
-                    submitBtn.innerHTML = originalText;
-                    submitBtn.disabled = false;
-                }, 3000);
-                
-                alert('Erro ao enviar mensagem. Por favor, tente novamente.');
-            }
-        });
-    }
-    
-    // ===================================
-    // PARALLAX EFFECT
-    // ===================================
-    window.addEventListener('scroll', () => {
-        const scrolled = window.pageYOffset;
-        const parallaxElements = document.querySelectorAll('.hero-video');
-        
-        parallaxElements.forEach(element => {
-            const speed = 0.5;
-            element.style.transform = `translateY(${scrolled * speed}px)`;
-        });
-    });
-    
-    // ===================================
-    // INTERSECTION OBSERVER FOR FADE-IN ANIMATIONS
-    // ===================================
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
+    demo.querySelectorAll('.ui').forEach((el) => el.style.setProperty('--at', shown[el.dataset.n]));
+    const play = () => {
+        demo.classList.remove('run', 'wait');
+        void demo.offsetWidth;
+        demo.classList.add('run');
     };
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
+    demo.classList.add('wait');
+    new IntersectionObserver((entries, io) => {
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); play(); }
+    }, { threshold: 0.1 }).observe(demo);
+    demo.querySelector('.replay').addEventListener('click', play);
+} else if (demo) {
+    demo.querySelector('.replay').hidden = true;
+}
+
+// letras do nome engordam/emagrecem conforme a distância ao ponteiro
+const nameEl = document.querySelector('.name');
+if (nameEl && !calm && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const chars = [...nameEl.querySelectorAll('.ch')];
+    let x = 0, queued = false;
+    const paint = () => {
+        queued = false;
+        // lê tudo antes de escrever, para não forçar vários layouts
+        const mids = chars.map((c) => { const b = c.getBoundingClientRect(); return b.left + b.width / 2; });
+        chars.forEach((c, i) => {
+            const near = Math.max(0, 1 - Math.abs(x - mids[i]) / 260);
+            c.style.setProperty('--w', Math.round(780 - near * 480));
+            c.style.setProperty('--wd', Math.round(118 - near * 38));
         });
-    }, observerOptions);
-    
-    // Observe all sections
-    document.querySelectorAll('.section').forEach(section => {
-        section.style.opacity = '0';
-        section.style.transform = 'translateY(30px)';
-        section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(section);
+    };
+    nameEl.addEventListener('pointermove', (e) => {
+        x = e.clientX;
+        if (!queued) { queued = true; requestAnimationFrame(paint); }
     });
-    
-    // ===================================
-    // CURSOR EFFECT (Optional - Desktop only)
-    // ===================================
-    if (window.innerWidth > 768) {
-        const cursor = document.createElement('div');
-        cursor.className = 'custom-cursor';
-        cursor.style.cssText = `
-            width: 20px;
-            height: 20px;
-            border: 2px solid #00d9ff;
-            border-radius: 50%;
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            transition: transform 0.1s ease;
-            mix-blend-mode: difference;
-        `;
-        document.body.appendChild(cursor);
-        
-        document.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.clientX - 10 + 'px';
-            cursor.style.top = e.clientY - 10 + 'px';
-        });
-        
-        // Scale cursor on hover
-        document.querySelectorAll('a, button').forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                cursor.style.transform = 'scale(1.5)';
-            });
-            el.addEventListener('mouseleave', () => {
-                cursor.style.transform = 'scale(1)';
-            });
-        });
+    nameEl.addEventListener('pointerleave', () => { x = -9999; requestAnimationFrame(paint); });
+}
+
+// ---------- demos que arrancam ao entrar no ecrã ----------
+const live = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('on'); live.unobserve(e.target); }
+}), { threshold: 0.3 });
+document.querySelectorAll('.live').forEach((el) => live.observe(el));
+
+// ---------- hora em Luanda ----------
+const clocks = document.querySelectorAll('[data-clock]');
+if (clocks.length) {
+    const fmt = new Intl.DateTimeFormat('pt', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Africa/Luanda' });
+    const tick = () => clocks.forEach((c) => { c.textContent = fmt.format(new Date()); });
+    tick();
+    setInterval(tick, 10000);
+}
+
+// ---------- formulário de contato ----------
+const form = document.getElementById('contato-form');
+if (form) form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    const label = btn.querySelector('.label');
+    const msg = document.getElementById('form-msg');
+    btn.disabled = true;
+    label.textContent = 'Enviando…';
+    msg.textContent = '';
+    try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        msg.className = 'msg good';
+        msg.textContent = 'Obrigado! Sua mensagem foi enviada com sucesso.';
+    } catch (err) {
+        msg.className = 'msg bad';
+        msg.textContent = 'Não foi possível enviar. Tente de novo ou escreva para eduardomateustvs@gmail.com.';
     }
-    
-    // ===================================
-    // CONSOLE MESSAGE
-    // ===================================
-    console.log('%c DevWriter ', 'background: linear-gradient(135deg, #00d9ff 0%, #7000ff 100%); color: white; font-size: 20px; padding: 10px 20px; font-weight: bold;');
-    console.log('%c Desenvolvido por Eduardo Mateus ', 'color: #00d9ff; font-size: 14px;');
-    console.log('%c Quer trabalhar juntos? Entre em contato! ', 'color: #8892b0; font-size: 12px;');
+    btn.disabled = false;
+    label.textContent = 'Enviar mensagem';
 });
-
-// ===================================
-// PRELOAD ANIMATION
-// ===================================
-window.addEventListener('load', () => {
-    document.body.style.opacity = '0';
-    setTimeout(() => {
-        document.body.style.transition = 'opacity 0.5s ease';
-        document.body.style.opacity = '1';
-    }, 100);
-});
-
-// ===================================
-// PERFORMANCE OPTIMIZATION
-// ===================================
-// Lazy load images
-if ('IntersectionObserver' in window) {
-    const imageObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-                img.src = img.dataset.src;
-                img.classList.remove('lazy');
-                observer.unobserve(img);
-            }
-        });
-    });
-    
-    document.querySelectorAll('img[data-src]').forEach(img => {
-        imageObserver.observe(img);
-    });
-}
-
-// ===================================
-// SERVICE WORKER (PWA Support)
-// ===================================
-if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(() => {
-            // Service worker not available, no problem
-        });
-    });
-}
