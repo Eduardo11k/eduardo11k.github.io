@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Portfolio | DevWriter</title>
-    <meta name="description" content="Projetos de Eduardo Mateus: apps Android, web, IA e infraestrutura Docker.">
+    <title>Portfolio de Eduardo Mateus | Desenvolvedor Android</title>
+    <meta name="description" content="Projetos de Eduardo Mateus e o que fez em cada um: apps Android, web com IA e infraestrutura Docker.">
     <meta name="author" content="Eduardo Mateus">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Portfolio | DevWriter">
-    <meta property="og:description" content="Projetos de Eduardo Mateus: apps Android, web, IA e infraestrutura Docker.">
+    <meta property="og:title" content="Portfolio de Eduardo Mateus | Desenvolvedor Android">
+    <meta property="og:description" content="Projetos de Eduardo Mateus e o que fez em cada um: apps Android, web com IA e infraestrutura Docker.">
     <meta property="og:image" content="https://devwriter.dev/assets/images/opt/eduardo.webp">
     <meta property="og:url" content="https://devwriter.dev/portfolio">
     <link rel="canonical" href="https://devwriter.dev/portfolio">
@@ -30,7 +30,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0&icon_names=arrow_forward,arrow_outward,article,dark_mode,home,light_mode,mail,palette,person,play_arrow,send,work&display=block" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0&icon_names=arrow_forward,arrow_outward,article,check,dark_mode,edit_note,home,light_mode,mail,palette,person,play_arrow,receipt_long,schedule,school,send,work&display=block" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7227762102795950" crossorigin="anonymous"></script>
 </head>
@@ -55,59 +55,77 @@
 
 <main id="conteudo">
 <div class="wrap">
-    <header class="page-head"><h1>Portfolio</h1><p>Apps Android, web com IA e infraestrutura em containers.</p></header>
+    <header class="page-head"><h1>Portfolio</h1><p>Cinco projetos e o que fiz em cada um.</p></header>
     <div class="stack">
-        <article class="proj" style="--i:0">
+        <article class="proj" id="campusnaut" style="--i:0">
             <div class="shot" style="--bg:#f8f1e1"><img src="assets/images/opt/campusnaut.webp" width="900" height="900" alt="Ícone do CampusNaut: calendário com bússola"></div>
             <div class="info">
                 <p class="kind">Web App com IA</p>
                 <h2>CampusNaut</h2>
-                <p>Agente de IA que recomenda eventos do campus conforme os interesses e o tempo livre de cada estudante, e só sugere eventos que existem mesmo.</p>
-                <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Vercel</li></ul>
+                <p>Agente que recomenda eventos do campus conforme os interesses e o tempo livre de cada estudante.</p>
+                <p class="did"><strong>O que fiz</strong> A interface, a API e a validação com Zod. Eventos que a IA invente são descartados e, se o modelo falhar, a API usa uma pontuação local.</p>
+                <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Zod</li></ul>
                 <a class="btn" href="https://campusnaut-eight.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir o site <span class="icon" aria-hidden="true">arrow_outward</span></a>
             </div>
         </article>
-        <article class="proj" style="--i:1">
+        <article class="proj" id="faturaao" style="--i:1">
             <div class="shot" style="--bg:#fdfdfd"><img src="assets/images/opt/faturaao.webp" width="900" height="900" alt="Logótipo do faturaAo" loading="lazy"></div>
             <div class="info">
                 <p class="kind">App Android</p>
                 <h2>faturaAo</h2>
-                <p>Desenvolvimento da aplicação Android para a plataforma faturaAo (faturaao.com), sistema de faturação eletrónica legalizada pela AGT em Angola.</p>
+                <p>Plataforma de faturação eletrónica da Twala Technology, certificada pela AGT e com mais de 670 empresas registadas.</p>
+                <p class="did"><strong>O que fiz</strong> A aplicação Android da plataforma.</p>
                 <ul class="chips"><li>Android</li><li>Faturação eletrónica</li><li>AGT Angola</li></ul>
                 <a class="btn" href="https://faturaao.com" target="_blank" rel="noopener noreferrer">Abrir o site <span class="icon" aria-hidden="true">arrow_outward</span></a>
             </div>
         </article>
-        <article class="proj" style="--i:2">
+        <article class="proj" id="inception" style="--i:2">
             <div class="shot" style="--bg:#c9d3de"><img src="assets/images/opt/inception.webp" width="1130" height="581" alt="Baleia do Docker com containers" loading="lazy"></div>
             <div class="info">
                 <p class="kind">Administração de sistemas</p>
                 <h2>Inception</h2>
-                <p>Infraestrutura de vários serviços em containers próprios, com rede isolada, volumes persistentes e NGINX com TLS como única entrada.</p>
+                <p>WordPress completo em containers, feito no programa da 42.</p>
+                <p class="did"><strong>O que fiz</strong> Cada Dockerfile de raiz, sem imagens prontas, com rede isolada, volumes persistentes, Docker secrets e NGINX com TLS.</p>
                 <ul class="chips"><li>Docker Compose</li><li>NGINX</li><li>WordPress</li><li>MariaDB</li></ul>
                 <a class="btn" href="https://github.com/Eduardo11k/icp" target="_blank" rel="noopener noreferrer">Ver no GitHub <span class="icon" aria-hidden="true">arrow_outward</span></a>
             </div>
         </article>
-        <article class="proj" style="--i:3">
+        <article class="proj" id="ecobuild" style="--i:3">
             <div class="shot app" style="--bg:linear-gradient(160deg,#0fbf5c,#8fe01c)"><img src="assets/images/opt/ecobuild.webp" width="540" height="1200" alt="Ecrã do EcoBuild AI com pontuação de sustentabilidade de 74%" loading="lazy"></div>
             <div class="info">
                 <p class="kind">App Android com IA</p>
                 <h2>EcoBuild AI</h2>
-                <p>Solução para a construção civil que usa Inteligência Artificial para analisar plantas de projetos e estimar materiais, custo e sustentabilidade.</p>
+                <p>Analisa plantas de construção com IA e estima materiais, custo e sustentabilidade. Projeto em equipa.</p>
+                <p class="did"><strong>O que fiz</strong> A app Android em MVVM: login com Firebase, envio de plantas em imagem ou PDF e acompanhamento da análise até ao resultado.</p>
                 <ul class="chips"><li>Kotlin</li><li>Jetpack Compose</li><li>Retrofit</li><li>Firebase</li></ul>
                 <a class="btn" href="https://github.com/Eduardo11k/EcoBuild-AI" target="_blank" rel="noopener noreferrer">Ver no GitHub <span class="icon" aria-hidden="true">arrow_outward</span></a>
             </div>
         </article>
-        <article class="proj" style="--i:4">
+        <article class="proj" id="bobhelper" style="--i:4">
             <div class="shot" style="--bg:#86fbff"><img src="assets/images/opt/bobhelper.webp" width="900" height="900" alt="Mascote robô do Bobhelper" loading="lazy"></div>
             <div class="info">
                 <p class="kind">Bot de Discord</p>
                 <h2>Bobhelper</h2>
-                <p>Bot Discord multifuncional com comandos de moderação, música e utilidades para servidores.</p>
+                <p>Automatiza a moderação e o suporte de um servidor.</p>
+                <p class="did"><strong>O que fiz</strong> O bot em Python: avisos com expulsão ao terceiro, tickets privados, cargos por reação e mensagens de boas-vindas.</p>
                 <ul class="chips"><li>Python</li><li>Discord</li><li>Open Source</li></ul>
                 <a class="btn" href="https://github.com/Eduardo11k/Bobhelper" target="_blank" rel="noopener noreferrer">Ver no GitHub <span class="icon" aria-hidden="true">arrow_outward</span></a>
             </div>
         </article>
     </div>
+</div>
+<div class="after">
+<section class="wrap">
+    <div class="cta rise">
+        <span class="blob"></span>
+        <h2>Tem uma vaga de Android?</h2>
+        <p>Estou disponível para integrar uma equipa. Também aceito projetos freelance.</p>
+        <div class="btns">
+            <a class="btn" href="contact">Falar sobre a vaga <span class="icon" aria-hidden="true">arrow_forward</span></a>
+            <a class="btn tonal" href="https://www.linkedin.com/in/eduardo-mateus-4bb889246" target="_blank" rel="noopener noreferrer">Ver LinkedIn</a>
+        </div>
+    </div>
+</section>
 </div>
 </main>
 
@@ -116,7 +134,8 @@
         <div class="foot-top">
             <div>
                 <a class="brand" style="padding:0" href="./">DevWriter</a>
-                <p>Transformando código em soluções e desenvolvendo software de alto impacto.</p>
+                <p>Código é a ferramenta. Construir é o objetivo.</p>
+                <p>Desenvolvedor Android em Luanda, Angola.</p>
             </div>
             <nav aria-label="Rodapé">
                 <a href="about">Sobre</a>

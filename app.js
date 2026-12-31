@@ -11,8 +11,9 @@
     } else if (location.protocol === 'file:') {
         document.querySelectorAll('a[href]').forEach((a) => {
             const href = a.getAttribute('href');
-            if (/^(https?:|#|mailto:)/.test(href) || href.endsWith('.html')) return;
-            a.setAttribute('href', href === './' ? 'index.html' : href + '.html');
+            if (/^(https?:|#|mailto:)/.test(href) || href.includes('.html')) return;
+            const [page, hash] = href.split('#');
+            a.setAttribute('href', (page === './' ? 'index.html' : page + '.html') + (hash ? '#' + hash : ''));
         });
     }
 })();
